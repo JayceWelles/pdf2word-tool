@@ -1,0 +1,37 @@
+{
+  "name": "pdf2word-tool",
+  "productName": "PDF转Word工具",
+  "version": "1.0.0",
+  "description": "离线高保真 PDF 转 Word（.docx）中文桌面工具，支持文字型 PDF 精准还原排版与扫描版 PDF 的 Tesseract 中文 OCR 识别",
+  "author": "PDF2Word Studio",
+  "license": "MIT",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "dist:win:dir": "npm run build && electron-builder --win dir --x64 -c.win.signAndEditExecutable=false"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "45.4.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1"
+  }
+}

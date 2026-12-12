@@ -1,0 +1,37 @@
+appId: com.pdf2word.studio
+productName: PDF转Word工具
+copyright: Copyright © 2026 PDF2Word Studio
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!node_modules/**/*'
+extraResources:
+  - from: engine
+    to: engine
+    filter:
+      - '**/*.py'
+      - '!**/__pycache__/**'
+  - from: resources/icons
+    to: icons
+    filter:
+      - '**/*'
+  - from: resources/runtime
+    to: runtime
+    filter:
+      - '**/*'
+asar: true
+win:
+  target:
+    - target: dir
+      arch:
+        - x64
+  icon: resources/icons/icon.ico
+  requestedExecutionLevel: asInvoker
+linux:
+  target:
+    - dir
+  icon: resources/icons/icon.png
